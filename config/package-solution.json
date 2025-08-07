@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "weather-time-world-webpart-client-side-solution",
+    "id": "ddacb534-ff37-46c3-8947-cd956ec5831c",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "weather-time-world-webpart description"
+      },
+      "longDescription": {
+        "default": "weather-time-world-webpart description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "weather-time-world-webpart Feature",
+        "description": "The feature that activates elements of the weather-time-world-webpart solution.",
+        "id": "7d74ad90-2934-445c-9123-597f4c3e46ac",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/weather-time-world-webpart.sppkg"
+  }
+}

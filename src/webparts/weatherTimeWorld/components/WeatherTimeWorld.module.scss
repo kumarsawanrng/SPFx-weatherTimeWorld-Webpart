@@ -1,0 +1,904 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.weatherTimeWorld {
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 200px;
+  box-sizing: border-box;
+  width: 100%;
+
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+
+  &.dark {
+    background: linear-gradient(135deg, #0c1829 0%, #1a2847 100%);
+  }
+
+  &.light {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+}
+
+.container {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  
+  // Full width sections - generous padding
+  @media (min-width: 1400px) {
+    padding: 25px;
+  }
+
+  // Large sections - standard padding
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    padding: 22px;
+  }
+
+  // Medium sections - moderate padding
+  @media (min-width: 768px) and (max-width: 1199px) {
+    padding: 20px;
+  }
+
+  // Small sections - compact padding
+  @media (max-width: 767px) {
+    padding: 15px;
+  }
+
+  // Very narrow sections - minimal padding
+  @media (max-width: 480px) {
+    padding: 12px;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+
+  // Large sections - keep horizontal layout
+  @media (min-width: 900px) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  // Small sections - stack vertically
+  @media (max-width: 899px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  // Very narrow sections - compact layout
+  @media (max-width: 480px) {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    gap: 8px;
+  }
+}
+
+.title {
+  margin: 0;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+
+  // Full width sections - larger title
+  @media (min-width: 1400px) {
+    font-size: 32px;
+  }
+
+  // Large sections - standard title
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 30px;
+  }
+
+  // Medium sections - standard title
+  @media (min-width: 768px) and (max-width: 1199px) {
+    font-size: 28px;
+  }
+
+  // Small sections - compact title
+  @media (max-width: 767px) {
+    font-size: 24px;
+  }
+
+  // Very narrow sections - minimal title
+  @media (max-width: 480px) {
+    font-size: 20px;
+    letter-spacing: 0.5px;
+  }
+}
+
+.lastUpdated {
+  font-size: 12px;
+  opacity: 0.8;
+  font-weight: 300;
+}
+
+.content {
+  display: block;
+  width: 100%;
+}
+
+.timezonesSection {
+  width: 100%;
+}
+
+.weatherCard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.weatherHeader {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.weatherLocation {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.weatherCondition {
+  font-size: 14px;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.weatherMain {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.temperature {
+  font-size: 48px;
+  font-weight: 100;
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.feelsLike {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+.weatherDetails {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.weatherItem {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.weatherLabel {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.weatherValue {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.timezonesGrid {
+  display: flex;
+  flex-wrap: wrap; // Allow boxes to wrap to next line
+  gap: 20px;
+  padding: 10px 0;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  // All screen sizes - wrapping layout (no horizontal scroll)
+  @media (min-width: 1400px) {
+    gap: 25px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    gap: 22px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    gap: 20px;
+  }
+
+  @media (max-width: 767px) {
+    gap: 15px;
+  }
+
+  @media (max-width: 480px) {
+    gap: 12px;
+  }
+}
+
+.timezoneCard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 0; // No rounded corners
+  padding: 0;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: row; // Weather and time sections side by side
+  flex-shrink: 0; // Prevent shrinking in horizontal layout
+  overflow: hidden; // Prevent content from spilling outside
+
+  // Width:Height = 2:1 (width = 2 * height) - Horizontal rectangles
+  @media (min-width: 1400px) {
+    width: 240px;  // width = 2 * height
+    height: 120px; // height
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    width: 220px;  // width = 2 * height
+    height: 110px; // height
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    width: 200px;  // width = 2 * height
+    height: 100px; // height
+  }
+
+  @media (max-width: 767px) {
+    width: 180px;  // width = 2 * height
+    height: 90px;  // height
+  }
+
+  @media (max-width: 480px) {
+    width: 160px;  // width = 2 * height
+    height: 80px;  // height
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  // Disable hover effects on small screens
+  @media (max-width: 767px) {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.weatherSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  height: 100%;
+  overflow: hidden; // Prevent content spilling
+  box-sizing: border-box;
+  
+  // Weather takes 1/3 of the width (since boxes are now horizontal)
+  @media (min-width: 1400px) {
+    width: 80px; // 1/3 of 240px width
+    padding: 4px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    width: 73px; // 1/3 of 220px width
+    padding: 4px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    width: 67px; // 1/3 of 200px width
+    padding: 3px;
+  }
+  
+  @media (max-width: 767px) {
+    width: 60px; // 1/3 of 180px width
+    padding: 3px;
+  }
+
+  @media (max-width: 480px) {
+    width: 53px; // 1/3 of 160px width
+    padding: 2px;
+  }
+}
+
+.weatherIcon {
+  margin: 0 0 1px 0; // Small bottom margin for spacing
+  padding: 0;
+  line-height: 1;
+  
+  // Full width sections - larger icons for better visibility
+  @media (min-width: 1400px) {
+    font-size: 24px; // Increased from 18px
+    margin-bottom: 2px;
+  }
+
+  // Large sections - larger icons
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 22px; // Increased from 16px
+    margin-bottom: 1px;
+  }
+
+  // Medium sections - larger icons
+  @media (min-width: 768px) and (max-width: 1199px) {
+    font-size: 20px; // Increased from 14px
+    margin-bottom: 1px;
+  }
+
+  // Small sections - larger icons
+  @media (max-width: 767px) {
+    font-size: 18px; // Increased from 12px
+    margin-bottom: 1px;
+  }
+
+  // Very narrow sections - larger icons
+  @media (max-width: 480px) {
+    font-size: 16px; // Increased from 10px
+    margin-bottom: 0px;
+  }
+}
+
+.temperature {
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0; // Remove all margins for perfect centering
+  padding: 0;
+  line-height: 1;
+  
+  // Larger temperature text for better readability
+  @media (min-width: 1400px) {
+    font-size: 12px; // Increased from 8px
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 11px; // Increased from 8px
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    font-size: 10px; // Increased from 8px
+  }
+
+  @media (max-width: 767px) {
+    font-size: 10px; // Increased from 7px
+  }
+
+  @media (max-width: 480px) {
+    font-size: 9px; // Increased from 7px
+  }
+}
+
+.timeSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  overflow: hidden; // Prevent content spilling
+  box-sizing: border-box;
+  
+  // Time section takes 2/3 of the width (since boxes are now horizontal)
+  @media (min-width: 1400px) {
+    width: 160px; // 2/3 of 240px width
+    padding: 4px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    width: 147px; // 2/3 of 220px width
+    padding: 4px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    width: 133px; // 2/3 of 200px width
+    padding: 3px;
+  }
+  
+  @media (max-width: 767px) {
+    width: 120px; // 2/3 of 180px width
+    padding: 3px;
+  }
+
+  @media (max-width: 480px) {
+    width: 107px; // 2/3 of 160px width
+    padding: 2px;
+  }
+}
+
+.cityName {
+  font-weight: 600;
+  margin: 0 0 2px 0; // Small bottom margin for spacing
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+  color: #ffffff;
+  line-height: 1;
+
+  // Larger city names for better readability
+  @media (min-width: 1400px) {
+    font-size: 12px; // Increased from 8px
+    margin-bottom: 3px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 11px; // Increased from 7px
+    margin-bottom: 2px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    font-size: 10px; // Increased from 6px
+    margin-bottom: 2px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 10px; // Increased from 6px
+    margin-bottom: 2px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 9px; // Increased from 5px
+    margin-bottom: 1px;
+    letter-spacing: 0.2px;
+  }
+}
+
+.digitalTime {
+  font-weight: 300;
+  font-family: 'Courier New', monospace;
+  margin: 0 0 2px 0; // Small bottom margin for spacing
+  padding: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+  color: #ffffff;
+  line-height: 1;
+
+  // Larger time display for better readability
+  @media (min-width: 1400px) {
+    font-size: 14px; // Increased from 10px
+    margin-bottom: 3px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 13px; // Increased from 9px
+    margin-bottom: 2px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    font-size: 12px; // Increased from 8px
+    margin-bottom: 2px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 12px; // Increased from 8px
+    margin-bottom: 2px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 11px; // Increased from 7px
+    margin-bottom: 1px;
+    letter-spacing: 0.3px;
+  }
+}
+
+.date {
+  opacity: 0.8;
+  margin: 0 0 1px 0; // Small bottom margin for spacing
+  padding: 0;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1;
+
+  // Larger date text for better readability
+  @media (min-width: 1400px) {
+    font-size: 10px; // Increased from 6px
+    margin-bottom: 2px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 9px; // Increased from 6px
+    margin-bottom: 1px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    font-size: 8px; // Increased from 6px
+    margin-bottom: 1px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 8px; // Increased from 5px
+    margin-bottom: 1px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 7px; // Increased from 5px
+    margin-bottom: 1px;
+  }
+}
+
+.day {
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+  margin: 0; // Remove all margins for perfect centering
+  padding: 0;
+  color: #ffffff;
+  line-height: 1;
+
+  // Larger day text for better readability
+  @media (min-width: 1400px) {
+    font-size: 10px; // Increased from 6px
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 9px; // Increased from 6px
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    font-size: 8px; // Increased from 6px
+  }
+
+  @media (max-width: 767px) {
+    font-size: 8px; // Increased from 5px
+  }
+
+  @media (max-width: 480px) {
+    font-size: 7px; // Increased from 5px
+  }
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loadingText {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.errorIcon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.errorMessage {
+  font-size: 16px;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.retryButton {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Weather info within timezone cards
+.weatherInfo {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  
+  .temperature {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #ffd700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  
+  .condition {
+    font-size: 11px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+  }
+  
+  .details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    opacity: 0.8;
+    
+    span {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+  }
+}
+
+// No timezones message
+.noTimezones {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  p {
+    margin: 0 0 10px 0;
+    opacity: 0.9;
+    
+    &:first-child {
+      font-size: 16px;
+      font-weight: 500;
+    }
+    
+    &:last-child {
+      font-size: 12px;
+      opacity: 0.7;
+      font-family: 'Courier New', monospace;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+  }
+}
+
+// Content layout adjustments for full width
+.content {
+  display: block;
+  width: 100%;
+  
+  .timezonesSection {
+    width: 100%;
+  }
+}
+
+// SharePoint Section-Specific Responsive Styles
+// These override the general responsive styles for specific SharePoint column widths
+
+// SharePoint Full Width Section (12 columns)
+.weatherTimeWorld[data-sp-feature-tag="FullWidthColumn"], 
+.weatherTimeWorld.fullWidth {
+  .timezonesGrid {
+    @supports (display: grid) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      overflow-x: visible;
+    }
+  }
+  
+  .timezoneCard {
+    min-width: 320px;
+    height: 95px;
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .title {
+    font-size: 34px;
+  }
+}
+
+// SharePoint Normal Width Section (8 columns)
+.weatherTimeWorld[data-sp-feature-tag="NormalWidthColumn"],
+.weatherTimeWorld.normalWidth {
+  .timezonesGrid {
+    @supports (display: grid) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      overflow-x: visible;
+    }
+  }
+  
+  .timezoneCard {
+    min-width: 300px;
+    height: 85px;
+  }
+}
+
+// SharePoint One-Third Width Section (4 columns)
+.weatherTimeWorld[data-sp-feature-tag="OneThirdWidthColumn"],
+.weatherTimeWorld.oneThirdWidth {
+  .timezonesGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-x: visible;
+  }
+  
+  .timezoneCard {
+    width: 100%;
+    min-width: unset;
+    height: 70px;
+    flex: none;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  
+  .title {
+    font-size: 22px;
+  }
+  
+  .container {
+    padding: 15px;
+  }
+}
+
+// SharePoint One-Sixth Width Section (2 columns) - Ultra compact
+.weatherTimeWorld[data-sp-feature-tag="OneSixthWidthColumn"],
+.weatherTimeWorld.oneSixthWidth {
+  .timezonesGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .timezoneCard {
+    width: 100%;
+    min-width: unset;
+    height: 60px;
+    padding: 8px;
+    gap: 8px;
+  }
+  
+  .weatherSection {
+    flex: 0 0 50px;
+    padding-right: 6px;
+  }
+  
+  .weatherIcon {
+    font-size: 16px;
+    margin-bottom: 1px;
+  }
+  
+  .temperature {
+    font-size: 10px;
+  }
+  
+  .digitalTime {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  
+  .cityName {
+    font-size: 9px;
+    letter-spacing: 0.2px;
+  }
+  
+  .title {
+    font-size: 18px;
+  }
+  
+  .container {
+    padding: 10px;
+  }
+}
+
+// Handle very constrained widths (less than 300px total)
+@media (max-width: 300px) {
+  .weatherTimeWorld {
+    .timezonesGrid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .timezoneCard {
+      width: 100%;
+      min-width: unset;
+      height: 55px;
+      padding: 6px;
+      gap: 6px;
+    }
+    
+    .weatherSection {
+      flex: 0 0 45px;
+      padding-right: 4px;
+    }
+    
+    .weatherIcon {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+    
+    .temperature {
+      font-size: 9px;
+    }
+    
+    .digitalTime {
+      font-size: 11px;
+      letter-spacing: 0.2px;
+    }
+    
+    .cityName {
+      font-size: 8px;
+      letter-spacing: 0.1px;
+    }
+    
+    .title {
+      font-size: 16px;
+    }
+    
+    .container {
+      padding: 8px;
+    }
+    
+    .header {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+    }
+  }
+}

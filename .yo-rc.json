@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.17.1",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "weather-time-world-webpart",
+    "libraryId": "ddacb534-ff37-46c3-8947-cd956ec5831c",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "weather-time-world-webpart",
+    "solutionShortDescription": "weather-time-world-webpart description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
